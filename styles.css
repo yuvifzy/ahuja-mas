@@ -806,6 +806,41 @@ body.is-revealed .world {
   min-height: 2.2em;
 }
 
+.tw-translation {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  color: rgba(245, 235, 214, 0.78);
+  animation: transFade 0.3s ease;
+}
+
+@keyframes transFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tw-translate-btn {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 196, 136, 0.38);
+  background: rgba(232, 196, 136, 0.08);
+  color: var(--amber);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  transition: transform 0.2s var(--ease-pop), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tw-translate-btn:hover {
+  background: rgba(232, 196, 136, 0.18);
+  border-color: rgba(232, 196, 136, 0.65);
+  transform: translateY(-1px);
+}
+
 .placed-sticker {
   position: absolute;
   width: 34px;

@@ -708,6 +708,13 @@
     heart: "je suis fou de toi, ma chérie",
     mug: "reste près de moi, mon amour"
   };
+  const EGG_TRANSLATIONS = {
+    moon: "my moon, my calm",
+    star: "you light up everything, my star",
+    gift: "my most beautiful gift is you",
+    heart: "I’m crazy about you, my babygirl",
+    mug: "stay close to me, my love"
+  };
 
   // Unique wrapped gift boxes positioned symmetrically under the tree (percentages of 260×320)
   const GIFT_STYLES = {
@@ -723,6 +730,8 @@
   const typewriterOutput = $("#typewriterOutput");
   const typewriterTextEl = $(".typewriter-text");
   const typewriterBadge = $("#typewriterBadge");
+  const typewriterTranslation = $("#typewriterTranslation");
+  const translateBtn = $("#translateBtn");
   const closeTypewriterBtn = $("#closeTypewriterBtn");
   const FINAL_MESSAGE = "SANTA'S LIST WAS SO FULL OF YOUR NAME BUT HE KNEW I HAVE YOU SO HE DECLINED ALL OF THEM";
 
@@ -734,7 +743,7 @@
   const foundEggs = new Set();
   let guideOrbs = [];
 
-  function playTypewriter(text, { badge = "", isFrench = false, speed = 52 } = {}) {
+  function playTypewriter(text, { badge = "", isFrench = false, translation = "", speed = 52 } = {}) {
     if (!typewriterDialog || !typewriterOutput) return;
     clearInterval(twTimer);
     typewriterOutput.textContent = "";
@@ -745,6 +754,13 @@
       } else {
         typewriterBadge.hidden = true;
       }
+    }
+    if (typewriterTranslation && translateBtn) {
+      typewriterTranslation.hidden = true;
+      typewriterTranslation.textContent = translation;
+      translateBtn.hidden = !translation;
+      translateBtn.textContent = "translate";
+      translateBtn.setAttribute("aria-expanded", "false");
     }
     typewriterTextEl?.classList.toggle("is-french", isFrench);
     if (!typewriterDialog.open) typewriterDialog.showModal();
@@ -758,6 +774,14 @@
       }
     }, speed);
   }
+
+  translateBtn?.addEventListener("click", () => {
+    if (!typewriterTranslation) return;
+    const show = typewriterTranslation.hidden;
+    typewriterTranslation.hidden = !show;
+    translateBtn.textContent = show ? "hide translation" : "translate";
+    translateBtn.setAttribute("aria-expanded", String(show));
+  });
 
   function spawnGiftUnderTree(key) {
     if (!treeGiftsEl || placedGifts.has(key)) return;
@@ -787,7 +811,12 @@
       e.stopPropagation();
       pendingEggKey = null;
       pendingIsFinal = false;
-      playTypewriter(EGG_NOTES[key], { badge: "✦", isFrench: true, speed: 52 });
+      playTypewriter(EGG_NOTES[key], {
+        badge: "✦",
+        isFrench: true,
+        translation: EGG_TRANSLATIONS[key] || "",
+        speed: 52
+      });
     });
 
     treeGiftsEl.appendChild(btn);
@@ -905,7 +934,12 @@
         pendingIsFinal = false;
       }
 
-      playTypewriter(msg, { badge, isFrench: true, speed: 56 });
+      playTypewriter(msg, {
+        badge,
+        isFrench: true,
+        translation: EGG_TRANSLATIONS[key] || "",
+        speed: 56
+      });
     });
   });
 
