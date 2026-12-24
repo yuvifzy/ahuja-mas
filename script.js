@@ -865,113 +865,74 @@
     });
   });
 
-  // ---------- 5B. COMPACT VINYL PLAYER (TOP RIGHT) ----------
+  // ---------- 5B. COMPACT VINYL PLAYER (TOP RIGHT — REAL OFFICIAL PREVIEWS) ----------
   const miniVinylBtn = $("#miniVinylBtn");
   const mvLabel = $("#mvLabel");
   const vinylTrackName = $("#vinylTrackName");
   const vinylArtist = $("#vinylArtist");
   const songPills = $$(".song-pill");
 
-  // Optional: set audioSrc to a local .mp3 filename to play the actual track!
   const TRACKS = {
     dropdead: {
-      title: "Drop Dead",
+      title: "drop dead",
       artist: "Olivia Rodrigo",
-      color: "#c44a4d",
-      notes: [329.63, 392.0, 493.88, 440.0, 392.0, 329.63],
-      interval: 760,
-      audioSrc: ""
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/100x100bb.jpg",
+      audioSrc: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/89/57/ad/8957adf6-1862-4e4e-bcb5-810d6cf79cc4/mzaf_7752581374620577831.plus.aac.p.m4a"
     },
     lastxmas: {
       title: "Last Christmas",
       artist: "Wham!",
-      color: "#d49a4a",
-      notes: [329.63, 329.63, 293.66, 220.0, 329.63, 329.63, 349.23, 293.66],
-      interval: 620,
-      audioSrc: ""
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/47/55/0c/47550cd6-7ef5-bf86-c194-c7695d63c759/dj.xuditatj.jpg/100x100bb.jpg",
+      audioSrc: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/4e/30/884e30b6-0aca-aa0a-104e-00ad6871542f/mzaf_4599357113525773661.plus.aac.p.m4a"
     },
     ume: {
-      title: "u+me=<3",
-      artist: "♡",
-      color: "#d97a89",
-      notes: [349.23, 440.0, 523.25, 440.0, 392.0, 523.25],
-      interval: 840,
-      audioSrc: ""
+      title: "u + me = <3",
+      artist: "Olivia Rodrigo",
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/100x100bb.jpg",
+      audioSrc: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/fc/38/70fc381b-1b14-28a3-34a4-050588d2dc46/mzaf_9301241217597877382.plus.aac.p.m4a"
     },
     robbers: {
       title: "Robbers",
       artist: "The 1975",
-      color: "#9a4b5d",
-      notes: [261.63, 329.63, 392.0, 493.88, 392.0, 329.63],
-      interval: 920,
-      audioSrc: ""
+      artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7f/3b/6e/7f3b6e0f-ac35-98ff-f27f-fc51db0efea4/13UAAIM67470.rgb.jpg/100x100bb.jpg",
+      audioSrc: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/39/73/653973c2-449b-a3c8-dbd0-af97100545a7/mzaf_15794401609046687284.plus.aac.p.m4a"
     }
   };
 
   let activeTrackKey = "dropdead";
   let vinylPlaying = false;
-  let vAudioCtx = null;
-  let vGain = null;
-  let vTimer = null;
-  let vElAudio = null;
+  const audioPlayer = new Audio();
+  audioPlayer.loop = true;
+  audioPlayer.volume = 0.6;
+  audioPlayer.preload = "none";
+
+  audioPlayer.addEventListener("error", () => {
+    vinylPlaying = false;
+    updateVinylUI();
+    showToast("Couldn't load audio preview — check your connection.", "♪", 3200);
+  });
 
   function stopVinylAudio() {
-    clearInterval(vTimer);
-    if (vElAudio) {
-      vElAudio.pause();
-      vElAudio = null;
-    }
+    audioPlayer.pause();
   }
 
   function startVinylAudio() {
-    stopVinylAudio();
     const tr = TRACKS[activeTrackKey];
-    if (!tr) return;
-
-    if (tr.audioSrc) {
-      vElAudio = new Audio(tr.audioSrc);
-      vElAudio.loop = true;
-      vElAudio.volume = 0.55;
-      vElAudio.play().catch(() => {});
-      return;
+    if (!tr || !tr.audioSrc) return;
+    if (audioPlayer.src !== tr.audioSrc) {
+      audioPlayer.src = tr.audioSrc;
     }
-
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!vAudioCtx) {
-      vAudioCtx = new AC();
-      vGain = vAudioCtx.createGain();
-      vGain.gain.value = 0.06;
-      vGain.connect(vAudioCtx.destination);
-    }
-    if (vAudioCtx.state === "suspended") vAudioCtx.resume();
-
-    let step = 0;
-    const playTone = () => {
-      if (!vinylPlaying || !vAudioCtx || !vGain) return;
-      const now = vAudioCtx.currentTime;
-      const osc = vAudioCtx.createOscillator();
-      const env = vAudioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(tr.notes[step % tr.notes.length], now);
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(0.28, now + 0.04);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
-      osc.connect(env);
-      env.connect(vGain);
-      osc.start(now);
-      osc.stop(now + 1.7);
-      step++;
-    };
-    playTone();
-    vTimer = setInterval(playTone, tr.interval);
+    audioPlayer.play().catch(() => {
+      vinylPlaying = false;
+      updateVinylUI();
+    });
   }
 
   function updateVinylUI() {
     const tr = TRACKS[activeTrackKey];
     if (vinylTrackName) vinylTrackName.textContent = tr.title;
     if (vinylArtist) vinylArtist.textContent = tr.artist;
-    if (mvLabel) mvLabel.style.background = tr.color;
+    if (mvLabel) mvLabel.style.backgroundImage = `url("${tr.artwork}")`;
     miniVinylBtn?.classList.toggle("is-playing", vinylPlaying);
     miniVinylBtn?.setAttribute("aria-pressed", String(vinylPlaying));
     songPills.forEach((p) => p.classList.toggle("active", p.dataset.track === activeTrackKey));
@@ -986,10 +947,16 @@
 
   songPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      activeTrackKey = pill.dataset.track;
-      vinylPlaying = true;
+      const nextKey = pill.dataset.track;
+      if (nextKey === activeTrackKey && vinylPlaying) {
+        vinylPlaying = false;
+        stopVinylAudio();
+      } else {
+        activeTrackKey = nextKey;
+        vinylPlaying = true;
+        startVinylAudio();
+      }
       updateVinylUI();
-      startVinylAudio();
     });
   });
 
