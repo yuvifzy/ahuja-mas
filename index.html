@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas, my girl</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23121a18'/%3E%3Cpath d='M16 6l2.4 7.2L26 16l-7.6 2.8L16 26l-2.4-7.2L6 16l7.6-2.8z' fill='%23e8c488'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="intro-locked">
+    <!-- OPENING UNLIT CANDLE SCREEN -->
+    <div class="candle-intro" id="candleIntro" role="dialog" aria-label="Tap the candle to enter">
+      <div class="intro-bloom" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="intro-candle-btn"
+        id="introCandleBtn"
+        aria-label="Tap to light the candle"
+      >
+        <svg class="intro-candle-svg" viewBox="0 0 160 220" width="160" height="220" aria-hidden="true">
+          <defs>
+            <radialGradient id="introFlameGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe19e" stop-opacity="0.85" />
+              <stop offset="45%" stop-color="#e8b666" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#e8b666" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <!-- Warm halo (hidden until lit) -->
+          <circle class="intro-halo" cx="80" cy="84" r="56" fill="url(#introFlameGlow)" />
+          <!-- Flame (hidden until lit) -->
+          <g class="intro-flame">
+            <path d="M80 48 C96 68, 96 90, 80 99 C64 90, 64 68, 80 48 Z" fill="#ebb55d" />
+            <path d="M80 65 C88 77, 88 89, 80 95 C72 89, 72 77, 80 65 Z" fill="#fff5da" />
+          </g>
+          <!-- Tiny unlit ember spark on tap -->
+          <circle class="intro-wick-tip" cx="80" cy="99" r="2.2" fill="#594a3f" />
+          <!-- Wick -->
+          <path d="M80 98 L80 112" stroke="#2d2621" stroke-width="2.6" stroke-linecap="round" />
+          <!-- Wax pillar -->
+          <rect x="54" y="112" width="52" height="80" rx="6" fill="#e6ddd0" />
+          <rect x="86" y="112" width="20" height="80" rx="5" fill="#cfc3b0" opacity="0.55" />
+          <!-- Wax drips -->
+          <path d="M54 118 Q62 135 66 121 Q70 142 76 121 Q84 132 90 121 Q98 136 106 118 L106 114 Q80 120 54 114 Z" fill="#f3ece1" />
+          <ellipse cx="80" cy="113" rx="26" ry="4.5" fill="#d9cbb7" />
+          <!-- Brass saucer -->
+          <path d="M36 192 Q80 202 124 192 L128 198 Q80 212 32 198 Z" fill="#a8804a" />
+          <ellipse cx="80" cy="192" rx="44" ry="5" fill="#c79f65" />
+          <path d="M122 192 C140 187, 142 201, 125 198" fill="none" stroke="#a8804a" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- MAIN WINTER NIGHT SCENE -->
+    <div class="world" id="world">
+      <!-- Sky & layered hills background -->
+      <div class="sky-backdrop" aria-hidden="true">
+        <div class="moon-ambient"></div>
+        <svg class="stars-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice">
+          <circle class="twinkle t1" cx="120" cy="64" r="1.4" />
+          <circle class="twinkle t2" cx="250" cy="138" r="1" />
+          <circle class="twinkle t3" cx="390" cy="52" r="1.5" />
+          <circle class="twinkle t1" cx="540" cy="112" r="1.1" />
+          <circle class="twinkle t2" cx="720" cy="46" r="1.2" />
+          <circle class="twinkle t3" cx="910" cy="92" r="1.5" />
+          <circle class="twinkle t1" cx="1060" cy="58" r="1.1" />
+          <circle class="twinkle t2" cx="1210" cy="130" r="1.3" />
+          <circle class="twinkle t3" cx="1340" cy="70" r="1.2" />
+          <circle class="twinkle t2" cx="170" cy="212" r="0.9" />
+          <circle class="twinkle t1" cx="1270" cy="206" r="1" />
+          <circle class="twinkle t3" cx="610" cy="186" r="0.9" />
+        </svg>
+
+        <!-- Distant misty hills & tiny silhouette pines (above the foreground snow ground) -->
+        <svg class="hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+          <path d="M0 120 Q280 54 580 112 T1160 88 T1440 115 L1440 240 L0 240 Z" fill="#241015" />
+          <g fill="#180a0d" opacity="0.72">
+            <path d="M126 104 l11-28 l11 28 z" />
+            <path d="M148 108 l8-21 l8 21 z" />
+            <path d="M1265 104 l12-32 l12 32 z" />
+            <path d="M1292 108 l9-22 l9 22 z" />
+            <path d="M1316 108 l10-25 l10 25 z" />
+          </g>
+          <path d="M0 165 Q380 116 760 160 T1440 142 L1440 240 L0 240 Z" fill="#34181f" />
+        </svg>
+
+        <!-- Solid foreground snow bank so tree, snowman, and cat always stand squarely ON snow -->
+        <div class="snow-ground" id="snowGround">
+          <div class="snow-ridge"></div>
+        </div>
+      </div>
+
+      <!-- Subtle, blended clickable background easter eggs (ordered loop!) -->
+      <button type="button" class="egg egg-moon" data-egg="moon" aria-label="Hidden crescent moon">
+        <span class="egg-hint-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 36 36" width="30" height="30" fill="currentColor">
+          <path d="M23 5a13 13 0 1 0 8 22A11 11 0 0 1 23 5z" />
+        </svg>
+      </button>
+
+      <button type="button" class="egg egg-star" data-egg="star" aria-label="Hidden sky star">
+        <span class="egg-hint-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 28 28" width="22" height="22" fill="currentColor">
+          <path d="M14 2l2.6 8.4L25 14l-8.4 3.6L14 26l-2.6-8.4L3 14l8.4-3.6z" />
+        </svg>
+      </button>
+
+      <button type="button" class="egg egg-gift" data-egg="gift" aria-label="Hidden gift on the hill">
+        <span class="egg-hint-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 36 36" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <rect x="6" y="15" width="24" height="16" rx="2" />
+          <path d="M4 15h28M18 15v16M18 15c-2-5-8-6-7-1s7 1 7 1zm0 0c2-5 8-6 7-1s-7 1-7 1z" />
+        </svg>
+      </button>
+
+      <button type="button" class="egg egg-heart" data-egg="heart" aria-label="Hidden heart in the snow">
+        <span class="egg-hint-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 28 28" width="21" height="21" fill="currentColor">
+          <path d="M14 24s-9-5.8-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.2-9 12-9 12z" />
+        </svg>
+      </button>
+
+      <button type="button" class="egg egg-mug" data-egg="mug" aria-label="Hidden warm mug">
+        <span class="egg-hint-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 36 36" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <path d="M8 14h16v9a8 8 0 0 1-16 0z" />
+          <path d="M24 16h3a3 3 0 0 1 0 6h-3M13 10c0-2 2-2 2-4M19 10c0-2 2-2 2-4" />
+        </svg>
+      </button>
+
+      <!-- Compact Vinyl Player at Top Right -->
+      <aside class="vinyl-widget" id="vinylWidget" aria-label="Vinyl music player">
+        <div class="vinyl-top-row">
+          <button type="button" class="mini-vinyl" id="miniVinylBtn" aria-pressed="false" aria-label="Play or pause vinyl">
+            <span class="mv-grooves" aria-hidden="true"></span>
+            <span class="mv-sheen" aria-hidden="true"></span>
+            <span class="mv-label" id="mvLabel" aria-hidden="true">
+              <span class="mv-hole"></span>
+            </span>
+            <span class="mv-arm" aria-hidden="true"></span>
+          </button>
+          <div class="vinyl-meta">
+            <span class="vinyl-track-name" id="vinylTrackName">Drop Dead</span>
+            <span class="vinyl-artist" id="vinylArtist">Olivia Rodrigo</span>
+          </div>
+        </div>
+        <div class="song-icons" role="group" aria-label="Choose song">
+          <button type="button" class="song-pill active" data-track="dropdead" title="Drop Dead — Olivia Rodrigo" aria-label="Drop Dead by Olivia Rodrigo">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+          </button>
+          <button type="button" class="song-pill" data-track="lastxmas" title="Last Christmas — Wham!" aria-label="Last Christmas">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+          </button>
+          <button type="button" class="song-pill" data-track="ume" title="u+me=<3" aria-label="u+me=<3">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 20.5S4 15.2 4 9.5a4.5 4.5 0 0 1 8-2.8 4.5 4.5 0 0 1 8 2.8c0 5.7-8 11-8 11z"/></svg>
+          </button>
+          <button type="button" class="song-pill" data-track="robbers" title="Robbers — The 1975" aria-label="Robbers by The 1975">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12h6"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Upper Sky: Title + Redesigned Tactile Wax-Sealed Envelope -->
+      <header class="sky-header">
+        <h1>Merry Christmas, <em>my girl</em></h1>
+        <div class="header-actions">
+          <button type="button" class="env-btn" id="openLetterBtn" aria-label="Open letter">
+            <span class="env-body snow-surface" data-surface="letter">
+              <span class="env-top-flap" aria-hidden="true"></span>
+              <span class="env-bottom-fold" aria-hidden="true"></span>
+              <span class="env-stamp-mark" aria-hidden="true">DEC 25</span>
+              <span class="env-wax" aria-hidden="true">D</span>
+            </span>
+            <span class="env-caption">open me</span>
+          </button>
+
+          <button type="button" class="invite-chip" id="reopenInviteBtn" hidden>
+            <span class="invite-chip-dot" aria-hidden="true"></span>
+            <span>date night</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Grounded Characters Row: Tree + Snowman literally standing ON the snow bank -->
+      <main class="ground-stage" aria-label="Winter scene">
+        <!-- Personalizable Christmas Tree -->
+        <div class="tree-wrap" id="treeWrap">
+          <div class="tree-star-glow" id="treeGlow" aria-hidden="true"></div>
+          <svg class="tree-svg" id="treeSvg" viewBox="0 0 260 320" width="260" height="320">
+            <!-- Contact shadow embedded in snow -->
+            <ellipse cx="130" cy="306" rx="64" ry="9" fill="#6f8780" opacity="0.38" />
+            <!-- Trunk planted cleanly on shadow -->
+            <rect x="115" y="268" width="30" height="39" rx="4" fill="#5e3e28" />
+            <!-- Three layered pine tiers -->
+            <path d="M28 274 L130 156 L232 274 Q130 288 28 274 Z" fill="#1f4236" />
+            <path d="M50 204 L130 100 L210 204 Q130 216 50 204 Z" fill="#275243" />
+            <path d="M76 138 L130 44 L184 138 Q130 148 76 138 Z" fill="#316351" />
+            <!-- Warm fairy light strands -->
+            <path d="M92 126 Q130 142 168 126" fill="none" stroke="rgba(232,196,136,0.35)" stroke-width="1.3" />
+            <path d="M68 194 Q130 218 192 194" fill="none" stroke="rgba(232,196,136,0.35)" stroke-width="1.3" />
+            <path d="M48 262 Q130 290 212 262" fill="none" stroke="rgba(232,196,136,0.35)" stroke-width="1.3" />
+            <g class="fairy-lights">
+              <circle cx="106" cy="131" r="2.6" fill="#f3d49b" />
+              <circle cx="130" cy="136" r="2.8" fill="#f3d49b" />
+              <circle cx="154" cy="131" r="2.6" fill="#f3d49b" />
+              <circle cx="88" cy="203" r="2.8" fill="#f3d49b" />
+              <circle cx="130" cy="209" r="3" fill="#f3d49b" />
+              <circle cx="172" cy="203" r="2.8" fill="#f3d49b" />
+              <circle cx="72" cy="270" r="3" fill="#f3d49b" />
+              <circle cx="112" cy="278" r="2.8" fill="#f3d49b" />
+              <circle cx="148" cy="278" r="2.8" fill="#f3d49b" />
+              <circle cx="188" cy="270" r="3" fill="#f3d49b" />
+            </g>
+            <!-- Star snap guide right at peak tip -->
+            <circle id="starZone" cx="130" cy="42" r="16" fill="none" stroke="rgba(232,196,136,0.45)" stroke-width="1.3" stroke-dasharray="4 4" />
+          </svg>
+          <div class="placed-layer" id="placedLayer"></div>
+          <!-- Gift boxes that appear under the tree after reading each French phrase -->
+          <div class="tree-gifts" id="treeGifts" aria-label="Collected gifts"></div>
+        </div>
+
+        <!-- Snowman with swaying scarf that looks around -->
+        <div class="snowman-wrap" id="snowmanWrap" aria-label="Snowman with a red scarf looking around">
+          <svg class="snowman-svg" id="snowmanSvg" viewBox="0 0 180 214" width="174" height="206">
+            <!-- Contact shadow embedded in snow -->
+            <ellipse cx="90" cy="198" rx="52" ry="9" fill="#6f8780" opacity="0.4" />
+            <!-- Stick arms -->
+            <g stroke="#5c402c" stroke-width="3.6" stroke-linecap="round">
+              <path class="arm-left" d="M52 124 L20 100 M28 106 L22 92 M28 106 L16 109" />
+              <path class="arm-right" d="M128 124 L160 100 M152 106 L158 92 M152 106 L164 109" />
+            </g>
+            <!-- Bottom & middle snowballs -->
+            <circle cx="90" cy="158" r="42" fill="#f1f5f4" />
+            <ellipse cx="102" cy="164" rx="28" ry="30" fill="#d3dfdc" opacity="0.45" />
+            <circle cx="90" cy="120" r="30" fill="#f5f9f8" />
+            <!-- Coal buttons -->
+            <circle cx="90" cy="115" r="3" fill="#232a28" />
+            <circle cx="90" cy="130" r="3" fill="#232a28" />
+            <circle cx="90" cy="150" r="3.2" fill="#232a28" />
+
+            <!-- Moving head group -->
+            <g id="snowHead">
+              <circle cx="90" cy="74" r="24" fill="#f7faf9" />
+              <ellipse cx="76" cy="80" rx="4.5" ry="2.6" fill="#e69aa0" opacity="0.58" />
+              <ellipse cx="104" cy="80" rx="4.5" ry="2.6" fill="#e69aa0" opacity="0.58" />
+              <g id="snowEyes">
+                <circle cx="81" cy="69" r="4" fill="#fff" stroke="#252c29" stroke-width="0.9" />
+                <circle cx="99" cy="69" r="4" fill="#fff" stroke="#252c29" stroke-width="0.9" />
+                <circle cx="81" cy="69" r="2.2" fill="#1b201e" id="pupilL" />
+                <circle cx="99" cy="69" r="2.2" fill="#1b201e" id="pupilR" />
+              </g>
+              <path id="snowNose" d="M90 75 L109 78 L90 82 Z" fill="#df7e3a" />
+              <g fill="#252c29">
+                <circle cx="82" cy="87" r="1.4" />
+                <circle cx="86" cy="89.5" r="1.4" />
+                <circle cx="90" cy="90.2" r="1.4" />
+                <circle cx="94" cy="89.5" r="1.4" />
+                <circle cx="98" cy="87" r="1.4" />
+              </g>
+              <!-- Beanie -->
+              <path d="M65 58 Q90 32 115 58 Z" fill="#2c3a35" />
+              <rect x="62" y="53" width="56" height="9" rx="4.5" fill="#b84a45" />
+              <circle cx="90" cy="36" r="6" fill="#f1ece2" />
+              <ellipse id="hatSnow" cx="90" cy="32" rx="5" ry="2.2" fill="#eef4f2" opacity="0.25" />
+            </g>
+
+            <!-- Cozy striped scarf -->
+            <g class="scarf-group">
+              <path class="scarf-tail" d="M98 96 Q114 110 108 130 L120 128 Q125 108 110 94 Z" fill="#a8403c" />
+              <path class="scarf-tail" d="M107 121 L120 119" stroke="#e8c488" stroke-width="2.2" />
+              <path d="M64 92 Q90 103 116 92 L115 102 Q90 112 65 102 Z" fill="#b84a45" />
+              <path d="M74 97 Q90 102 106 97" stroke="#e8c488" stroke-width="1.8" fill="none" opacity="0.7" />
+            </g>
+          </svg>
+        </div>
+      </main>
+
+      <!-- Cute autonomous cat doing random cat things across the foreground snow -->
+      <button type="button" class="running-cat" id="runningCat" aria-label="Little wandering cat">
+        <span class="cat-meow" id="catMeow" aria-hidden="true">meow</span>
+        <svg class="cat-svg" viewBox="0 0 88 58" width="68" height="46">
+          <ellipse class="cat-shadow" cx="40" cy="53" rx="22" ry="3.5" fill="#6f8780" opacity="0.34" />
+          <g class="cat-body-group">
+            <path class="cat-tail" d="M18 31 Q8 20 12 8" fill="none" stroke="#181c1a" stroke-width="5" stroke-linecap="round" />
+            <path class="leg leg-back-a" d="M28 36 L24 51" stroke="#181c1a" stroke-width="5" stroke-linecap="round" />
+            <path class="leg leg-back-b" d="M34 36 L36 51" stroke="#121614" stroke-width="5" stroke-linecap="round" />
+            <ellipse class="cat-torso" cx="40" cy="33" rx="20" ry="11" fill="#181c1a" />
+            <path class="leg leg-front-a" d="M52 36 L54 51" stroke="#181c1a" stroke-width="5" stroke-linecap="round" />
+            <path class="leg leg-front-b" d="M46 36 L42 51" stroke="#121614" stroke-width="5" stroke-linecap="round" />
+            <g class="cat-head-group">
+              <path d="M52 23 Q60 29 58 34" fill="none" stroke="#b84a45" stroke-width="4.5" stroke-linecap="round" />
+              <circle cx="59" cy="34" r="2.2" fill="#e8c488" />
+              <circle cx="64" cy="22" r="11" fill="#181c1a" />
+              <path d="M56 14 L58 5 L64 12 Z" fill="#181c1a" />
+              <path d="M66 12 L71 5 L73 15 Z" fill="#181c1a" />
+              <ellipse class="cat-eye" id="catEye" cx="68" cy="21" rx="2.1" ry="2.1" fill="#f0c775" />
+              <circle class="cat-pupil" cx="68.6" cy="21" r="0.8" fill="#181c1a" />
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <!-- Compact Sticker Tray resting cleanly at bottom center below the cat's path -->
+      <div class="sticker-tray snow-surface" id="stickerTray" data-surface="tray" aria-label="Tree stickers">
+        <button type="button" class="sticker-btn" data-kind="bow" title="bow" aria-label="Add red bow sticker">
+          <svg viewBox="0 0 36 36" width="26" height="26"><path d="M18 17C11 8 3 13 8 21c4 4 8 0 10-2 2 2 6 6 10 2 5-8-3-13-10-4z" fill="#b84a45"/><path d="M16 19l-4 11 4-3m4-8l4 11-4-3" stroke="#b84a45" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="18" cy="18" r="3" fill="#d96762"/></svg>
+        </button>
+        <button type="button" class="sticker-btn" data-kind="bauble-red" title="red ornament" aria-label="Add red ornament sticker">
+          <svg viewBox="0 0 36 36" width="26" height="26"><rect x="14" y="4" width="8" height="5" rx="1.5" fill="#e8c488"/><circle cx="18" cy="21" r="11" fill="#b84a45"/><path d="M9 21q9 5 18 0" stroke="#f5ece0" stroke-width="1.6" fill="none" opacity="0.8"/><circle cx="14" cy="16" r="1.8" fill="#fff" opacity="0.5"/></svg>
+        </button>
+        <button type="button" class="sticker-btn" data-kind="bauble-gold" title="gold ornament" aria-label="Add gold ornament sticker">
+          <svg viewBox="0 0 36 36" width="26" height="26"><rect x="14" y="4" width="8" height="5" rx="1.5" fill="#c99f57"/><circle cx="18" cy="21" r="11" fill="#e8c488"/><circle cx="14" cy="16" r="2" fill="#fff" opacity="0.6"/></svg>
+        </button>
+        <button type="button" class="sticker-btn" data-kind="heart" title="heart" aria-label="Add heart sticker">
+          <svg viewBox="0 0 36 36" width="26" height="26"><path d="M18 31S5 22.8 5 13.8a6.8 6.8 0 0 1 13-2.6 6.8 6.8 0 0 1 13 2.6C31 22.8 18 31 18 31z" fill="#e28e95"/></svg>
+        </button>
+        <button type="button" class="sticker-btn" data-kind="candy" title="candy cane" aria-label="Add candy cane sticker">
+          <svg viewBox="0 0 36 36" width="26" height="26"><path d="M23 30V13a5.5 5.5 0 0 0-11 0v2" fill="none" stroke="#f5ece0" stroke-width="5.5" stroke-linecap="round"/><path d="M23 30V13a5.5 5.5 0 0 0-11 0v2" fill="none" stroke="#b84a45" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="4.5 5"/></svg>
+        </button>
+        <button type="button" class="sticker-btn" data-kind="snowflake" title="snowflake" aria-label="Add snowflake sticker">
+          <svg viewBox="0 0 36 36" width="26" height="26" stroke="#dce9ef" stroke-width="2" stroke-linecap="round"><path d="M18 5v26M5 18h26M9 9l18 18M27 9L9 27"/></svg>
+        </button>
+        <span class="tray-divider" aria-hidden="true"></span>
+        <button type="button" class="sticker-btn is-locked" id="starBtn" data-kind="star" title="place the others first" aria-label="Star sticker (locked until all ornaments are placed)" aria-disabled="true">
+          <svg viewBox="0 0 36 36" width="26" height="26"><path d="M18 3l4.2 9.4L32 13.6l-7.2 6.8L26.6 30 18 25l-8.6 5 1.8-9.6L4 13.6l9.8-1.2z" fill="#f0c775" stroke="#241c10" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="clear-btn" id="clearTreeBtn" title="clear stickers" aria-label="Clear stickers from tree">↺</button>
+      </div>
+
+      <!-- Snowfall + surface accumulation + subtle guiding light canvas -->
+      <canvas id="snowCanvas" aria-hidden="true"></canvas>
+    </div>
+
+    <!-- Letter Modal with the couple's uploaded photo -->
+    <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+      <div class="letter-card">
+        <button type="button" class="close-btn" id="closeLetterBtn" aria-label="Close letter">✕</button>
+
+        <figure class="photo-frame">
+          <img src="photo.jpg" alt="Us under the red neon light" />
+        </figure>
+
+        <div class="letter-content">
+          <h2 id="letterTitle">to my fatty</h2>
+          <p>
+            A little something for the girl whos been the most beautiful, prettiest and the kindest person to me.
+          </p>
+          <p>
+            You genuinely are everything I could ask for, theres nothing more I'd rather want than your pretty smile and your stupidly cute laugh.
+          </p>
+          <p>
+            See you next christmas?
+          </p>
+          <p class="letter-sign">yours forever, your yuvi</p>
+          <button type="button" class="one-more-btn" id="toDateInviteBtn">
+            one more thing →
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Date Invite Modal: Clean Elevated Checklist -->
+    <dialog class="invite-dialog" id="inviteDialog" aria-labelledby="inviteTitle">
+      <div class="invite-ticket" id="inviteTicket">
+        <div class="invite-inner-frame" aria-hidden="true"></div>
+        <button type="button" class="close-btn" id="closeInviteBtn" aria-label="Close invite">✕</button>
+
+        <div class="invite-top">
+          <h2 id="inviteTitle">Be my date?</h2>
+        </div>
+
+        <ul class="date-checklist" id="dateChecklist">
+          <li>
+            <label class="check-row">
+              <input type="checkbox" value="F1 Lego" />
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-label">F1 Lego</span>
+              <svg class="check-icon" viewBox="0 0 28 20" width="24" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 13h24l-2-4-5-1.5-4 2H6L2 13z" />
+                <circle cx="7.5" cy="14" r="2.2" />
+                <circle cx="20.5" cy="14" r="2.2" />
+                <path d="M12 8.5l2.5-3H18" />
+              </svg>
+            </label>
+          </li>
+          <li>
+            <label class="check-row">
+              <input type="checkbox" value="Get drunk" />
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-label">Get drunk</span>
+              <svg class="check-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h14l-7 8-7-8z" />
+                <path d="M12 12v8M8.5 20h7" />
+              </svg>
+            </label>
+          </li>
+          <li>
+            <label class="check-row">
+              <input type="checkbox" value="8-ball pool" />
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-label">8-ball pool</span>
+              <svg class="check-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3.6" />
+              </svg>
+            </label>
+          </li>
+        </ul>
+
+        <div class="invite-actions" id="inviteActions">
+          <button type="button" class="rsvp-yes" id="rsvpYesBtn">Yes</button>
+          <button type="button" class="rsvp-no" id="rsvpNoBtn">No</button>
+        </div>
+
+        <div class="invite-confirmed" id="inviteConfirmed" hidden>
+          <span class="confirmed-stamp">Confirmed ✓</span>
+          <div class="confirmed-picks" id="confirmedPicks"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Mock-Rage Explosion Modal when clicking No -->
+    <dialog class="rage-dialog" id="rageDialog" aria-labelledby="rageTitle">
+      <div class="rage-card">
+        <span class="rage-kicker">ALERT · UNACCEPTABLE</span>
+        <h2 id="rageTitle">HOW DARE YOU?!</h2>
+        <p class="rage-sub">stupid dumbo</p>
+        <button type="button" class="rage-btn" id="rageCloseBtn">okay fine, take me back</button>
+      </div>
+    </dialog>
+
+    <!-- Typewriter Reveal Card (reused for each French phrase + final secret message) -->
+    <dialog class="typewriter-dialog" id="typewriterDialog" aria-label="Secret message">
+      <div class="typewriter-card">
+        <button type="button" class="close-btn close-btn-light" id="closeTypewriterBtn" aria-label="Close message">✕</button>
+        <span class="tw-badge" id="typewriterBadge" hidden></span>
+        <p class="typewriter-text"><span id="typewriterOutput"></span><span class="tw-cursor" aria-hidden="true">|</span></p>
+      </div>
+    </dialog>
+
+    <!-- Crisp, high-contrast readable Easter Egg Message Card -->
+    <button type="button" class="egg-toast" id="eggToast" role="status" aria-live="polite">
+      <span class="egg-toast-badge" id="eggBadge">1 / 5</span>
+      <span class="egg-toast-text" id="eggToastText"></span>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
