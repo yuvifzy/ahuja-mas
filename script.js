@@ -277,8 +277,11 @@
   let inviteShownOnce = false;
   let transitioningToInvite = false;
 
-  const RSVP_KEY = "deepti_date_rsvp_v3";
-  const PICKS_KEY = "deepti_date_picks_v3";
+  const RSVP_KEY = "deepti_date_rsvp_v4";
+  const PICKS_KEY = "deepti_date_picks_v4";
+  const inviteTicket = $("#inviteTicket");
+  const inviteWarn = $("#inviteWarn");
+  const resetInviteBtn = $("#resetInviteBtn");
   const confirmedPicksEl = $("#confirmedPicks");
   const rageDialog = $("#rageDialog");
   const rageCloseBtn = $("#rageCloseBtn");
@@ -294,14 +297,34 @@
     });
   }
 
+  function restoreCheckboxes(picks) {
+    const pickSet = new Set(picks);
+    $$("#dateChecklist input").forEach((el) => {
+      el.checked = pickSet.has(el.value);
+    });
+  }
+
   try {
     if (localStorage.getItem(RSVP_KEY) === "yes") {
-      if (inviteActions) inviteActions.hidden = true;
-      if (inviteConfirmed) inviteConfirmed.hidden = false;
-      if (reopenInviteBtn) reopenInviteBtn.hidden = false;
-      renderConfirmedPicks(JSON.parse(localStorage.getItem(PICKS_KEY) || "[]"));
+      const savedPicks = JSON.parse(localStorage.getItem(PICKS_KEY) || "[]");
+      if (savedPicks.length > 0) {
+        restoreCheckboxes(savedPicks);
+        if (inviteActions) inviteActions.hidden = true;
+        if (inviteConfirmed) inviteConfirmed.hidden = false;
+        if (reopenInviteBtn) reopenInviteBtn.hidden = false;
+        renderConfirmedPicks(savedPicks);
+      } else {
+        localStorage.removeItem(RSVP_KEY);
+      }
     }
   } catch (_) {}
+
+  // Clear empty-confirm warning as soon as she checks something
+  $$("#dateChecklist input").forEach((el) => {
+    el.addEventListener("change", () => {
+      if (inviteWarn) inviteWarn.hidden = true;
+    });
+  });
 
   function openInvite() {
     inviteShownOnce = true;
@@ -343,6 +366,16 @@
 
   rsvpYesBtn?.addEventListener("click", () => {
     const picked = $$("#dateChecklist input:checked").map((el) => el.value);
+    if (picked.length === 0) {
+      if (inviteWarn) inviteWarn.hidden = false;
+      if (inviteTicket) {
+        inviteTicket.classList.remove("is-shaking");
+        void inviteTicket.offsetWidth;
+        inviteTicket.classList.add("is-shaking");
+      }
+      return;
+    }
+    if (inviteWarn) inviteWarn.hidden = true;
     if (inviteActions) inviteActions.hidden = true;
     if (inviteConfirmed) inviteConfirmed.hidden = false;
     renderConfirmedPicks(picked);
@@ -352,6 +385,17 @@
     } catch (_) {}
     puffSnow(window.innerWidth / 2, window.innerHeight / 2, 26);
     showToast("Confirmed ✓", "✦", 3600);
+  });
+
+  resetInviteBtn?.addEventListener("click", () => {
+    if (inviteWarn) inviteWarn.hidden = true;
+    if (inviteConfirmed) inviteConfirmed.hidden = true;
+    if (inviteActions) inviteActions.hidden = false;
+    $$("#dateChecklist input").forEach((el) => { el.checked = false; });
+    try {
+      localStorage.removeItem(RSVP_KEY);
+      localStorage.removeItem(PICKS_KEY);
+    } catch (_) {}
   });
 
   // Dramatic explosion + mock-rage modal when clicking No

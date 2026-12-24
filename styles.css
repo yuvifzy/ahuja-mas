@@ -1670,6 +1670,34 @@ body.is-revealed .world {
   transform: rotate(-2deg);
 }
 
+.invite-warn {
+  position: relative;
+  margin: -10px 0 14px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--wax);
+}
+
+.invite-ticket.is-shaking {
+  animation: rageShake 0.36s ease-in-out;
+}
+
+.reset-invite-btn {
+  margin-top: 12px;
+  display: inline-block;
+  font-size: 0.78rem;
+  color: #6b5e58;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.reset-invite-btn:hover {
+  color: var(--wax);
+}
+
 .confirmed-picks {
   margin-top: 12px;
   display: flex;
