@@ -733,7 +733,7 @@
   const typewriterTranslation = $("#typewriterTranslation");
   const translateBtn = $("#translateBtn");
   const closeTypewriterBtn = $("#closeTypewriterBtn");
-  const FINAL_MESSAGE = "SANTA'S LIST WAS SO FULL OF YOUR NAME BUT HE KNEW I HAVE YOU SO HE DECLINED ALL OF THEM";
+  const FINAL_MESSAGE = "SANTA'S LIST WAS SO FULL OF YOUR NAME BUT HE KNEW I HAVE YOU SO HE DECLINED ALL OF THEM 💋💋💋💋💋";
 
   let twTimer = null;
   let pendingEggKey = null;
@@ -765,10 +765,11 @@
     typewriterTextEl?.classList.toggle("is-french", isFrench);
     if (!typewriterDialog.open) typewriterDialog.showModal();
 
+    const chars = Array.from(text);
     let idx = 0;
     twTimer = setInterval(() => {
-      if (idx < text.length) {
-        typewriterOutput.textContent += text[idx++];
+      if (idx < chars.length) {
+        typewriterOutput.textContent += chars[idx++];
       } else {
         clearInterval(twTimer);
       }

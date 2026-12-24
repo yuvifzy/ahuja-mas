@@ -1214,6 +1214,10 @@ body.is-revealed .world {
   transition: background-color 0.2s ease, transform 0.25s var(--ease-pop);
 }
 
+.close-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .close-btn:hover {
   background: rgba(34, 29, 24, 0.08);
   color: var(--paper-ink);
